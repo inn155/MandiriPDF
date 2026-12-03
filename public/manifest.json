@@ -1,0 +1,16 @@
+{
+  "name": "LocalPDF — Your Files. Your Device. Your Privacy.",
+  "short_name": "LocalPDF",
+  "description": "Aplikasi web gratis dan open-source untuk mengompres, menggabungkan, dan memisahkan PDF langsung di browser secara offline.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#18181b",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
