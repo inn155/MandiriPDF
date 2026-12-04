@@ -45,30 +45,45 @@ export async function verifyOfflineReadiness(): Promise<OfflineReadinessReport> 
     return { ready: false, swActive: false, workersCachedInStorage: false };
   }
 
-  // 1. Jika Service Worker tersedia, tunggu hingga aktif dan verifikasi CacheStorage
-  if ("serviceWorker" in navigator) {
+  const isProduction = process.env.NODE_ENV === "production";
+
+  // Pada produksi, wajib pastikan Service Worker aktif & worker masuk CacheStorage
+  if (isProduction && "serviceWorker" in navigator) {
     try {
-      const registration = await navigator.serviceWorker.getRegistration("/");
-      if (registration) {
-        await navigator.serviceWorker.ready;
-        const cached = await checkWorkersInCacheStorage();
-        if (cached) {
-          return {
-            ready: true,
-            swActive: true,
-            workersCachedInStorage: true,
-          };
-        }
+      await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+      await navigator.serviceWorker.ready;
+
+      const cached = await checkWorkersInCacheStorage();
+      if (!cached) {
+        return {
+          ready: false,
+          swActive: true,
+          workersCachedInStorage: false,
+          error:
+            "Aset offline belum tersimpan lengkap di cache browser. Hubungkan ke internet lalu muat ulang halaman (Ctrl+Shift+R).",
+        };
       }
+
+      return {
+        ready: true,
+        swActive: true,
+        workersCachedInStorage: true,
+      };
     } catch {
-      // Lanjutkan ke pengecekan fallback
+      return {
+        ready: false,
+        swActive: false,
+        workersCachedInStorage: false,
+        error:
+          "Gagal mengaktifkan Service Worker untuk mode offline. Pastikan browser tidak dalam mode Private/Incognito yang memblokir penyimpanan cache.",
+      };
     }
   }
 
-  // 2. Verifikasi ketersediaan kedua file worker lokal (mendukung mode dev & fallback)
+  // Fallback untuk mode development (pnpm dev) menggunakan GET, bukan HEAD
   try {
     const responses = await Promise.all(
-      REQUIRED_WORKER_PATHS.map((url) => fetch(url, { method: "HEAD" }))
+      REQUIRED_WORKER_PATHS.map((url) => fetch(url, { method: "GET" }))
     );
 
     const allOk = responses.every((res) => res.ok);
@@ -78,15 +93,14 @@ export async function verifyOfflineReadiness(): Promise<OfflineReadinessReport> 
         swActive: false,
         workersCachedInStorage: false,
         error:
-          "Salah satu engine pemrosesan PDF lokal belum tersedia. Pastikan koneksi internet aktif saat pertama kali memuat halaman.",
+          "Engine pemrosesan PDF lokal tidak ditemukan. Jalankan pnpm run copy-worker dan pnpm run build:worker.",
       };
     }
 
-    const cached = await checkWorkersInCacheStorage();
     return {
       ready: true,
-      swActive: Boolean(navigator.serviceWorker?.controller),
-      workersCachedInStorage: cached,
+      swActive: false,
+      workersCachedInStorage: false,
     };
   } catch {
     return {
@@ -94,7 +108,7 @@ export async function verifyOfflineReadiness(): Promise<OfflineReadinessReport> 
       swActive: false,
       workersCachedInStorage: false,
       error:
-        "Gagal memuat komponen pemrosesan PDF lokal karena perangkat offline sebelum aset tersimpan di cache. Hubungkan ke internet lalu muat ulang halaman sekali.",
+        "Tidak dapat memuat engine PDF lokal. Periksa koneksi atau muat ulang halaman.",
     };
   }
 }

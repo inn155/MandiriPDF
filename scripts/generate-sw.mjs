@@ -95,7 +95,10 @@ self.addEventListener("fetch", (event) => {
       const cache = await caches.open(CACHE_NAME);
 
       // 1. Cek kecocokan langsung di cache
-      const exactMatch = await cache.match(request, { ignoreSearch: true });
+      // 1. Cek kecocokan langsung di cache (termasuk fallback via pathname untuk Firefox module worker)
+      const exactMatch =
+        (await cache.match(request, { ignoreSearch: true })) ||
+        (await cache.match(url.pathname));
       if (exactMatch) return exactMatch;
 
       // 2. Untuk navigasi halaman, coba variasi trailing slash (/compress <-> /compress/)

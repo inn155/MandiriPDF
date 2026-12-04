@@ -20,9 +20,13 @@ export function getPdfDocument(file: File): Promise<PDFDocumentProxy> {
   if (existing) return existing;
 
   const loadPromise = file.arrayBuffer().then((buffer) => {
-    const loadingTask = pdfjsLib.getDocument({
+    const docParams = {
       data: new Uint8Array(buffer),
-    });
+      isEvalSupported: false,
+    };
+    const loadingTask = pdfjsLib.getDocument(
+      docParams as unknown as Parameters<typeof pdfjsLib.getDocument>[0]
+    );
     return loadingTask.promise;
   });
 
