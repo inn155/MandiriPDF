@@ -17,7 +17,7 @@ export function FileDropzone({
   multiple = false,
   disabled = false,
   label = "Pilih atau seret file PDF ke sini",
-  helperText = "PDF diproses di browser. File tidak diunggah.",
+  helperText = "PDF diproses di browser. Durasi bergantung pada ukuran file dan perangkat.",
   onFilesValidated,
 }: FileDropzoneProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -97,12 +97,19 @@ export function FileDropzone({
         />
 
         {validating ? (
-          <>
-            <Loader2 className="h-8 w-8 animate-spin text-zinc-700" />
+          <div role="status" aria-live="polite">
+            <Loader2
+              className="mx-auto h-8 w-8 animate-spin text-primary"
+              aria-hidden="true"
+            />
             <p className="mt-3 text-sm font-medium text-zinc-900">
               Memeriksa file PDF...
             </p>
-          </>
+            <p className="mt-1 text-xs leading-relaxed text-zinc-500">
+              Waktu pemeriksaan dapat berbeda menurut ukuran file dan kemampuan
+              perangkat.
+            </p>
+          </div>
         ) : (
           <>
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-100 text-zinc-800">

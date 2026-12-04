@@ -18,14 +18,22 @@ export function ProcessStatus({
     typeof progress === "number" && !Number.isNaN(progress);
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
+    <div
+      role="status"
+      aria-live="polite"
+      className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6"
+    >
       <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <Loader2 className="h-5 w-5 animate-spin text-zinc-900" />
+          <Loader2
+            className="h-5 w-5 animate-spin text-primary"
+            aria-hidden="true"
+          />
           <div>
             <p className="text-sm font-semibold text-zinc-900">{statusText}</p>
-            <p className="text-xs text-zinc-500">
-              File diproses di perangkat Anda.
+            <p className="text-xs leading-relaxed text-zinc-500">
+              Proses berjalan di perangkat Anda. Durasinya bergantung pada
+              ukuran file dan kemampuan perangkat.
             </p>
           </div>
         </div>
