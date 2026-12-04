@@ -28,6 +28,7 @@ import { usePdfWorker } from "@/lib/pdf/usePdfWorker";
 import { FileDropzone } from "@/components/shared/FileDropzone";
 import { PdfThumbnail } from "@/components/shared/PdfThumbnail";
 import { ProcessStatus } from "@/components/shared/ProcessStatus";
+import { Input } from "@/components/ui/input";
 import type {
   MergeOrientationOption,
   MergePageSizeOption,
@@ -248,25 +249,24 @@ export function MergeTool() {
     return (
       <FileDropzone
         multiple={true}
-        label="Pilih atau seret beberapa file PDF ke sini"
-        helperText="Anda dapat memilih lebih dari satu file sekaligus dan mengatur urutannya setelah ini."
+        label="Pilih atau seret file PDF"
+        helperText="Pilih beberapa file, lalu atur urutannya."
         onFilesValidated={handleAddFiles}
       />
     );
   }
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-8">
       {/* Daftar Kartu Dokumen */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-semibold text-zinc-900">
-              1. Daftar Dokumen & Urutan ({items.length} file)
+              1. Urutan dokumen ({items.length} file)
             </h2>
             <p className="text-xs text-zinc-500">
-              Seret kartu atau gunakan tombol panah untuk mengubah urutan
-              penggabungan.
+              Seret file atau gunakan tombol panah untuk mengubah urutan.
             </p>
           </div>
         </div>
@@ -369,12 +369,12 @@ export function MergeTool() {
                       {item.showThumbnails ? (
                         <>
                           <EyeOff className="h-3.5 w-3.5" />
-                          <span>Tutup Preview</span>
+                          <span>Tutup pratinjau</span>
                         </>
                       ) : (
                         <>
                           <Eye className="h-3.5 w-3.5" />
-                          <span>Pilih Halaman</span>
+                          <span>Pilih halaman</span>
                         </>
                       )}
                     </button>
@@ -394,7 +394,7 @@ export function MergeTool() {
                   <label className="text-xs font-medium text-zinc-700">
                     Halaman yang digabung:
                   </label>
-                  <input
+                  <Input
                     type="text"
                     value={item.rangeInput}
                     onChange={(e) =>
@@ -462,21 +462,21 @@ export function MergeTool() {
         <div className="pt-1">
           <FileDropzone
             multiple={true}
-            label="Tambah dokumen PDF lainnya"
-            helperText="Seret file PDF tambahan ke sini untuk dimasukkan ke daftar penggabungan."
+            label="Tambah file PDF"
+            helperText="Tambahkan dokumen lain untuk digabungkan."
             onFilesValidated={handleAddFiles}
           />
         </div>
       </section>
 
       {/* Preview Urutan Akhir & Nama File Output */}
-      <section className="space-y-4 rounded-xl border border-zinc-200 bg-white p-5">
+      <section className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-zinc-900">
-            2. Preview Urutan Akhir & Pengaturan Output
+            2. Urutan dan hasil
           </h2>
           <span className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-800">
-            Total Akhir: {mergeSummary.totalPages} halaman
+            {mergeSummary.totalPages} halaman
           </span>
         </div>
 
@@ -502,8 +502,7 @@ export function MergeTool() {
           <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
             <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
             <span>
-              Tambahkan minimal <strong>1 dokumen PDF lagi</strong> untuk
-              melakukan penggabungan.
+              Tambahkan <strong>satu PDF lagi</strong> untuk mulai menggabungkan.
             </span>
           </div>
         )}
@@ -511,9 +510,9 @@ export function MergeTool() {
         {/* Nama File Hasil */}
         <div className="space-y-1.5">
           <label className="block text-xs font-medium text-zinc-800">
-            Nama File Hasil
+            Nama file hasil
           </label>
-          <input
+          <Input
             type="text"
             value={outputName}
             onChange={(e) => {
@@ -537,7 +536,7 @@ export function MergeTool() {
             ) : (
               <ChevronDown className="h-4 w-4" />
             )}
-            <span>Advanced Settings (Ukuran & Orientasi Halaman)</span>
+            <span>Pengaturan halaman</span>
           </button>
 
           {showAdvanced && (
@@ -545,7 +544,7 @@ export function MergeTool() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <label className="block text-xs font-medium text-zinc-800">
-                    Ukuran Halaman Output
+                    Ukuran halaman
                   </label>
                   <select
                     value={pageSize}
@@ -556,7 +555,7 @@ export function MergeTool() {
                     className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 focus:border-zinc-900 focus:outline-none"
                   >
                     <option value="original">
-                      Pertahankan Ukuran Halaman Asli
+                      Pertahankan ukuran asli
                     </option>
                     <option value="a4">Samakan ke A4 (210 × 297 mm)</option>
                     <option value="letter">
@@ -564,14 +563,13 @@ export function MergeTool() {
                     </option>
                   </select>
                   <p className="text-[11px] text-zinc-500">
-                    Menyamakan ukuran halaman akan menyesuaikan skala konten
-                    secara proporsional di tengah halaman.
+                    Konten akan diskalakan agar sesuai dengan ukuran pilihan.
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
                   <label className="block text-xs font-medium text-zinc-800">
-                    Orientasi Halaman
+                    Orientasi halaman
                   </label>
                   <select
                     value={orientation}
@@ -584,13 +582,13 @@ export function MergeTool() {
                     className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 focus:border-zinc-900 focus:outline-none"
                   >
                     <option value="original">
-                      Pertahankan Orientasi Asli
+                      Pertahankan orientasi asli
                     </option>
                     <option value="portrait">Portrait (Tegak)</option>
                     <option value="landscape">Landscape (Mendatar)</option>
                   </select>
                   <p className="text-[11px] text-zinc-500">
-                    Mengatur seluruh halaman menjadi tegak atau mendatar.
+                    Pilih orientasi tegak atau mendatar.
                   </p>
                 </div>
               </div>
@@ -598,10 +596,7 @@ export function MergeTool() {
               <div className="flex items-start gap-2 rounded-md border border-zinc-200 bg-white p-3 text-[11px] text-zinc-600">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-zinc-500" />
                 <span>
-                  <strong>Catatan Kompatibilitas:</strong> Bookmark/outline
-                  daftar isi dan tautan navigasi antar-halaman dari dokumen
-                  asal tidak dipertahankan saat halaman disalin ke dokumen
-                  gabungan baru.
+                  Bookmark dan tautan dari PDF asal tidak disalin.
                 </span>
               </div>
             </div>
@@ -618,8 +613,7 @@ export function MergeTool() {
           >
             <Combine className="h-4 w-4" />
             <span>
-              Gabungkan {items.length} Dokumen ({mergeSummary.totalPages}{" "}
-              Halaman)
+              Gabungkan {items.length} PDF ({mergeSummary.totalPages} halaman)
             </span>
           </button>
         </div>

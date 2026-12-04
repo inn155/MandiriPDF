@@ -33,10 +33,10 @@ export const READABILITY_BENCHMARKS = {
 export const COMPRESSION_PRESETS: CompressionPreset[] = [
   {
     id: "maximum",
-    name: "Maximum Compression",
+    name: "Kompresi maksimum",
     tagline: "Ukuran sekecil mungkin",
     description:
-      "Menurunkan kualitas (45%) dan resolusi gambar (110 DPI) hingga batas aman keterbacaan dokumen.",
+      "Kecilkan file dengan kualitas dan resolusi rendah.",
     settings: {
       imageQuality: 0.45,
       maxDpi: 110,
@@ -47,10 +47,10 @@ export const COMPRESSION_PRESETS: CompressionPreset[] = [
   },
   {
     id: "recommended",
-    name: "Recommended",
+    name: "Disarankan",
     tagline: "Keseimbangan ukuran & kualitas",
     description:
-      "Kombinasi optimal untuk dokumen kerja, laporan, dan tugas kuliah dengan gambar yang tetap tajam dibaca.",
+      "Seimbangkan ukuran file dan ketajaman gambar.",
     settings: {
       imageQuality: 0.68,
       maxDpi: 150,
@@ -61,10 +61,10 @@ export const COMPRESSION_PRESETS: CompressionPreset[] = [
   },
   {
     id: "high_quality",
-    name: "High Quality",
+    name: "Kualitas tinggi",
     tagline: "Mempertahankan detail visual",
     description:
-      "Kompresi ringan dengan menjaga resolusi asli gambar agar detail foto dan ilustrasi tetap tinggi.",
+      "Kompresi ringan. Pertahankan detail gambar.",
     settings: {
       imageQuality: 0.85,
       maxDpi: null,
@@ -75,10 +75,10 @@ export const COMPRESSION_PRESETS: CompressionPreset[] = [
   },
   {
     id: "web",
-    name: "Web Optimized",
+    name: "Untuk web",
     tagline: "Optimal untuk digital & email",
     description:
-      "Menyesuaikan gambar ke standar tampilan layar (130 DPI) dan membersihkan metadata agar cepat dibagikan.",
+      "Optimalkan untuk layar dan hapus metadata.",
     settings: {
       imageQuality: 0.62,
       maxDpi: 130,
@@ -89,10 +89,10 @@ export const COMPRESSION_PRESETS: CompressionPreset[] = [
   },
   {
     id: "print",
-    name: "Print Quality",
+    name: "Untuk cetak",
     tagline: "Siap cetak resolusi tinggi",
     description:
-      "Menjaga batas resolusi 300 DPI dan kualitas gambar tinggi agar hasil cetak tidak pecah.",
+      "Pertahankan detail gambar untuk hasil cetak.",
     settings: {
       imageQuality: 0.9,
       maxDpi: 300,

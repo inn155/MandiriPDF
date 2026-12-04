@@ -28,6 +28,7 @@ import { usePdfWorker } from "@/lib/pdf/usePdfWorker";
 import { FileDropzone } from "@/components/shared/FileDropzone";
 import { PdfThumbnail } from "@/components/shared/PdfThumbnail";
 import { ProcessStatus } from "@/components/shared/ProcessStatus";
+import { Input } from "@/components/ui/input";
 
 const SPLIT_METHODS: {
   id: SplitMethod;
@@ -36,28 +37,28 @@ const SPLIT_METHODS: {
 }[] = [
   {
     id: "range",
-    label: "By Page Range",
-    desc: "Pisahkan berdasarkan rentang halaman tertentu (mis. 1-3, 4-6).",
+    label: "Rentang halaman",
+    desc: "Pisahkan menurut rentang, misalnya 1-3, 4-6.",
   },
   {
     id: "every_n",
-    label: "Every N Pages",
-    desc: "Bagi dokumen otomatis setiap kelipatan sejumlah halaman.",
+    label: "Setiap N halaman",
+    desc: "Bagi PDF tiap sejumlah halaman.",
   },
   {
     id: "extract",
-    label: "Extract Pages",
-    desc: "Pilih halaman tertentu langsung lewat klik thumbnail atau nomor.",
+    label: "Pilih halaman",
+    desc: "Pilih dari thumbnail atau masukkan nomor halaman.",
   },
   {
     id: "half",
-    label: "Split in Half",
-    desc: "Bagi dokumen menjadi dua bagian sama rata di tengah.",
+    label: "Bagi dua",
+    desc: "Pisahkan PDF menjadi dua bagian.",
   },
   {
     id: "custom",
-    label: "Custom Split",
-    desc: "Tentukan sendiri titik potong pemisahan di antara thumbnail.",
+    label: "Atur potongan",
+    desc: "Tentukan batas potong antarhalaman.",
   },
 ];
 
@@ -229,8 +230,8 @@ export function SplitTool() {
     return (
       <FileDropzone
         multiple={false}
-        label="Pilih atau seret file PDF yang ingin dipisahkan"
-        helperText="Mendukung pemisahan rentang halaman, interval, ekstraksi visual, hingga ekspor ZIP."
+        label="Pilih atau seret file PDF"
+        helperText="Pilih cara membagi PDF, lalu unduh hasilnya."
         onFilesValidated={handleFileSelected}
       />
     );
@@ -242,9 +243,9 @@ export function SplitTool() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-8">
       {/* Info Dokumen Terpilih */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-4">
+      <div className="flex min-w-0 flex-col items-start justify-between gap-4 rounded-xl border border-border bg-card p-4 shadow-sm sm:flex-row sm:items-center sm:p-5">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-800">
             <FileText className="h-5 w-5" />
@@ -263,7 +264,7 @@ export function SplitTool() {
           className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
-          <span>Ganti File</span>
+          <span>Ganti file</span>
         </button>
       </div>
 
@@ -274,9 +275,9 @@ export function SplitTool() {
       )}
 
       {/* Pemilihan Metode Split */}
-      <section className="space-y-3 rounded-xl border border-zinc-200 bg-white p-5">
+      <section className="space-y-3 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <h2 className="text-sm font-semibold text-zinc-900">
-          1. Pilih Metode Pemisahan
+          1. Pilih cara membagi
         </h2>
 
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
@@ -313,10 +314,10 @@ export function SplitTool() {
         <div className="mt-4 border-t border-zinc-100 pt-4">
           {method === "range" && (
             <div className="space-y-2">
-              <label className="block text-xs font-medium text-zinc-800">
-                Rentang Halaman (pisahkan setiap file dengan tanda koma)
+          <label className="block text-xs font-medium text-zinc-800">
+                Rentang halaman (pisahkan dengan koma)
               </label>
-              <input
+              <Input
                 type="text"
                 value={rangeInput}
                 onChange={(e) => {
@@ -327,8 +328,7 @@ export function SplitTool() {
                 className="w-full max-w-md rounded-lg border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-zinc-900 focus:outline-none"
               />
               <p className="text-xs text-zinc-500">
-                Setiap rentang yang dipisahkan koma akan menjadi satu file PDF
-                tersendiri (kecuali opsi gabung diaktifkan).
+                Setiap rentang menjadi file PDF terpisah.
               </p>
             </div>
           )}
@@ -339,7 +339,7 @@ export function SplitTool() {
                 Pisahkan setiap berapa halaman?
               </label>
               <div className="flex items-center gap-3">
-                <input
+                <Input
                   type="number"
                   min={1}
                   max={Math.max(1, pdfFile.pageCount - 1)}
@@ -355,9 +355,7 @@ export function SplitTool() {
                 </span>
               </div>
               <p className="text-xs text-zinc-500">
-                Contoh: memasukkan angka <strong>{everyN || 1}</strong> akan
-                membagi dokumen menjadi file-file berisi maksimal{" "}
-                <strong>{everyN || 1}</strong> halaman.
+                Setiap file berisi hingga <strong>{everyN || 1}</strong> halaman.
               </p>
             </div>
           )}
@@ -367,9 +365,9 @@ export function SplitTool() {
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div className="space-y-1.5">
                   <label className="block text-xs font-medium text-zinc-800">
-                    Halaman yang Diekstrak (ketik atau klik thumbnail di bawah)
+                    Halaman yang dipilih
                   </label>
-                  <input
+                  <Input
                     type="text"
                     value={extractInput}
                     onChange={(e) => handleExtractTextChange(e.target.value)}
@@ -408,7 +406,7 @@ export function SplitTool() {
 
           {method === "half" && (
             <p className="text-xs text-zinc-600">
-              Dokumen {pdfFile.pageCount} halaman akan dibagi menjadi{" "}
+              PDF {pdfFile.pageCount} halaman dibagi menjadi{" "}
               <strong>Bagian 1</strong> (halaman 1–
               {Math.ceil(pdfFile.pageCount / 2)}) dan <strong>Bagian 2</strong>{" "}
               (halaman {Math.ceil(pdfFile.pageCount / 2) + 1}–{pdfFile.pageCount}
@@ -418,10 +416,8 @@ export function SplitTool() {
 
           {method === "custom" && (
             <p className="text-xs text-zinc-600">
-              Klik tombol <strong>&ldquo;Potong di sini&rdquo;</strong> pada
-              thumbnail halaman di bawah untuk menandai batas pemisahan file.
-              Saat ini terdapat{" "}
-              <strong>{customBreakpoints.length} titik potong</strong>.
+              Klik <strong>&ldquo;Potong di sini&rdquo;</strong> untuk menandai
+              batas. Ada <strong>{customBreakpoints.length} titik potong</strong>.
             </p>
           )}
 
@@ -441,24 +437,24 @@ export function SplitTool() {
               htmlFor="combine-output"
               className="text-xs font-medium text-zinc-700 cursor-pointer"
             >
-              Gabungkan seluruh halaman terpilih menjadi satu file PDF tunggal
+              Gabungkan halaman terpilih menjadi satu PDF
             </label>
           </div>
         </div>
       </section>
 
       {/* Grid Thumbnail Halaman Visual */}
-      <section className="space-y-3 rounded-xl border border-zinc-200 bg-white p-5">
+      <section className="space-y-3 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-zinc-900">
-            2. Preview Halaman & Seleksi Visual
+            2. Pilih halaman
           </h2>
           <span className="text-xs text-zinc-500">
             {method === "extract"
-              ? "Klik halaman untuk memilih atau membatalkan ekstraksi"
+              ? "Klik halaman untuk memilih atau membatalkan"
               : method === "custom"
-                ? "Tandai batas pemisahan setelah halaman tertentu"
-                : "Label menunjukkan pembagian file hasil"}
+                ? "Tandai batas potong setelah halaman"
+                : "Label menampilkan pembagian file"}
           </span>
         </div>
 
@@ -508,13 +504,13 @@ export function SplitTool() {
       </section>
 
       {/* Preview Rencana Output & Ubah Nama File */}
-      <section className="space-y-3 rounded-xl border border-zinc-200 bg-white p-5">
+      <section className="space-y-3 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-zinc-900">
-            3. Rencana File Output ({splitPlanResult.plans.length} file)
+            3. File hasil ({splitPlanResult.plans.length})
           </h2>
           <span className="text-xs text-zinc-500">
-            Klik nama file untuk mengubahnya sebelum diproses
+            Ubah nama file sebelum diproses
           </span>
         </div>
 
@@ -534,7 +530,7 @@ export function SplitTool() {
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-zinc-100 text-xs font-semibold text-zinc-700">
                     {idx + 1}
                   </span>
-                  <input
+                  <Input
                     type="text"
                     value={customFileNames[plan.id] ?? plan.defaultName}
                     onChange={(e) => {
@@ -571,7 +567,7 @@ export function SplitTool() {
           >
             <Scissors className="h-4 w-4" />
             <span>
-              Proses Split PDF ({splitPlanResult.plans.length} File)
+              Pisahkan PDF ({splitPlanResult.plans.length} file)
             </span>
           </button>
         </div>
@@ -604,10 +600,10 @@ export function SplitTool() {
               <CheckCircle2 className="h-5 w-5 text-emerald-600" />
               <div>
                 <h3 className="text-sm font-semibold text-zinc-900">
-                  Pemisahan Selesai ({results.length} File Siap Diunduh)
+                  Selesai · {results.length} file siap diunduh
                 </h3>
                 <p className="text-xs text-zinc-600">
-                  Seluruh file dibuat secara lokal di perangkat Anda.
+                  File dibuat di perangkat Anda.
                 </p>
               </div>
             </div>

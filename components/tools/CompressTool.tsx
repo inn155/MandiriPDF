@@ -28,6 +28,7 @@ import { usePdfWorker } from "@/lib/pdf/usePdfWorker";
 import { FileDropzone } from "@/components/shared/FileDropzone";
 import { PdfThumbnail } from "@/components/shared/PdfThumbnail";
 import { ProcessStatus } from "@/components/shared/ProcessStatus";
+import { Input } from "@/components/ui/input";
 
 type TargetPresetOption = "none" | "1mb" | "500kb" | "200kb" | "custom";
 
@@ -170,9 +171,9 @@ export function CompressTool() {
   const isLargerOrUnchanged = stats ? reductionBytes <= 0 : false;
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-8">
       {/* Info Dokumen + Preview Halaman Pertama */}
-      <section className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-200 bg-white p-4 sm:flex-row sm:items-center">
+      <section className="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-border bg-card p-4 shadow-sm sm:flex-row sm:items-center sm:p-5">
         <div className="flex items-center gap-4">
           <div className="w-16 shrink-0">
             <PdfThumbnail file={pdfFile.file} pageNumber={1} scale={0.25} />
@@ -185,15 +186,14 @@ export function CompressTool() {
               </p>
             </div>
             <p className="mt-1 text-xs text-zinc-600">
-              Ukuran Asli:{" "}
+              Ukuran:{" "}
               <strong className="text-zinc-900">
                 {formatBytes(pdfFile.size)}
               </strong>{" "}
               • {pdfFile.pageCount} halaman
             </p>
             <p className="mt-1 text-[11px] text-zinc-500">
-              Mode kompresi mempertahankan teks yang dapat diseleksi dan elemen
-              vektor.
+              Teks dan elemen vektor tetap tajam.
             </p>
           </div>
         </div>
@@ -217,14 +217,14 @@ export function CompressTool() {
       {/* Pengaturan Kompresi */}
       <section
         ref={settingsSectionRef}
-        className="space-y-5 rounded-xl border border-zinc-200 bg-white p-5"
+        className="space-y-5 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6"
       >
         <div>
           <h2 className="text-sm font-semibold text-zinc-900">
-            1. Pilih Tingkat Kompresi
+            1. Pilih kompresi
           </h2>
           <p className="mt-0.5 text-xs text-zinc-500">
-            Pilih profil yang paling sesuai dengan kebutuhan dokumen Anda.
+            Pilih profil sesuai kebutuhan.
           </p>
         </div>
 
@@ -273,19 +273,19 @@ export function CompressTool() {
             <label className="text-xs font-semibold text-zinc-900">
               Target Ukuran File (Opsional — Tanpa Batas Iterasi)
             </label>
-            <span className="text-[11px] text-zinc-500">
-              Optimal keterbacaan: Quality ≥ 45% & Resolusi ≥ 110 DPI
+              <span className="text-[11px] text-zinc-500">
+              Disarankan: kualitas ≥ 45% dan resolusi ≥ 110 DPI
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
-                { id: "none", label: "Tanpa Target (Sesuai Preset)" },
+                { id: "none", label: "Tanpa target" },
                 { id: "1mb", label: "1 MB" },
                 { id: "500kb", label: "500 KB" },
                 { id: "200kb", label: "200 KB" },
-                { id: "custom", label: "Custom Size" },
+                { id: "custom", label: "Ukuran khusus" },
               ] as { id: TargetPresetOption; label: string }[]
             ).map((opt) => (
               <button
@@ -309,7 +309,7 @@ export function CompressTool() {
 
           {targetOption === "custom" && (
             <div className="flex items-center gap-2 pt-1">
-              <input
+              <Input
                 type="number"
                 min={10}
                 max={100000}
@@ -346,8 +346,8 @@ export function CompressTool() {
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             <span>
-              Advanced Settings{" "}
-              {selectedPreset === "custom" ? "(Custom Aktif)" : ""}
+              Pengaturan lanjutan{" "}
+              {selectedPreset === "custom" ? "(Kustom aktif)" : ""}
             </span>
             {showAdvanced ? (
               <ChevronUp className="h-4 w-4" />
@@ -362,7 +362,7 @@ export function CompressTool() {
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-medium text-zinc-800">
-                    Image Quality
+                    Kualitas gambar
                   </label>
                   <span className="rounded bg-white px-2 py-0.5 text-xs font-semibold text-zinc-900 border border-zinc-200">
                     {Math.round(settings.imageQuality * 100)}%
@@ -383,17 +383,17 @@ export function CompressTool() {
                   className="w-full accent-zinc-900 cursor-pointer"
                 />
                 <p className="text-[11px] text-zinc-500">
-                  Semakin rendah persentase kualitas gambar, semakin kecil
-                  ukuran file, tetapi detail visual dapat berkurang.
+                  Kualitas lebih rendah menghasilkan file lebih kecil, tetapi
+                  detail gambar berkurang.
                 </p>
                 {settings.imageQuality <
                   READABILITY_BENCHMARKS.OPTIMAL_MIN_QUALITY && (
                   <p className="text-[11px] font-medium text-amber-700">
-                    Peringatan: Kualitas di bawah{" "}
+                    Kualitas di bawah{" "}
                     {Math.round(
                       READABILITY_BENCHMARKS.OPTIMAL_MIN_QUALITY * 100
                     )}
-                    % berisiko membuat teks pada gambar sulit dibaca.
+                    % dapat mengurangi keterbacaan teks.
                   </p>
                 )}
               </div>
@@ -401,7 +401,7 @@ export function CompressTool() {
               {/* Image Downsampling / Resolution */}
               <div className="space-y-1.5">
                 <label className="block text-xs font-medium text-zinc-800">
-                  Image Downsampling (Batas Resolusi)
+                  Batas resolusi gambar
                 </label>
                 <select
                   value={settings.maxDpi === null ? "original" : String(settings.maxDpi)}
@@ -415,16 +415,15 @@ export function CompressTool() {
                   className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 focus:border-zinc-900 focus:outline-none"
                 >
                   <option value="original">
-                    Pertahankan Resolusi Asli (Tanpa Downsampling)
+                    Resolusi asli
                   </option>
-                  <option value="300">300 DPI (Kualitas Cetak Tinggi)</option>
-                  <option value="150">150 DPI (Standar Dokumen Digital)</option>
-                  <option value="110">110 DPI (Hemat Ruang)</option>
-                  <option value="72">72 DPI (Resolusi Layar Minimum)</option>
+                  <option value="300">300 DPI · Cetak tinggi</option>
+                  <option value="150">150 DPI · Dokumen digital</option>
+                  <option value="110">110 DPI · Hemat ruang</option>
+                  <option value="72">72 DPI · Tampilan layar</option>
                 </select>
                 <p className="text-[11px] text-zinc-500">
-                  Mengecilkan dimensi piksel gambar besar yang melebihi batas
-                  kerapatan titik per inci (DPI) halaman.
+                  Gambar di atas batas DPI akan diperkecil.
                 </p>
               </div>
 
@@ -515,7 +514,7 @@ export function CompressTool() {
             className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
           >
             <Minimize2 className="h-4 w-4" />
-            <span>Compress PDF Sekarang</span>
+            <span>Kompres PDF</span>
           </button>
         </div>
       </section>
@@ -541,27 +540,23 @@ export function CompressTool() {
 
       {/* Hasil Kompresi & Perbandingan Before vs After */}
       {resultFile && stats && (
-        <section className="space-y-5 rounded-xl border border-zinc-200 bg-white p-5 shadow-xs">
+        <section className="space-y-5 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
           {/* Peringatan jika hasil tidak lebih kecil atau target tidak tercapai */}
           {isLargerOrUnchanged ? (
             <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs text-amber-900">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <div className="space-y-1">
                 <p className="font-semibold">
-                  Ukuran File Tidak Berkurang Signifikan
+                  Ukuran file tidak berkurang
                 </p>
                 <p>
-                  Hasil pemrosesan ({formatBytes(stats.compressedSize)}) tidak
-                  lebih kecil dari file asli ({formatBytes(stats.originalSize)}
-                  ). Hal ini umum terjadi jika PDF sudah terkompresi optimal
-                  sebelumnya atau hanya berisi teks/vektor tanpa gambar besar
-                  ({stats.imagesOptimized} dari {stats.imagesFound} gambar
-                  dioptimalkan).
+                  Hasil ({formatBytes(stats.compressedSize)}) tidak lebih kecil
+                  dari file asli ({formatBytes(stats.originalSize)}). PDF mungkin
+                  sudah optimal atau tidak memiliki gambar besar.
                 </p>
                 <p>
-                  <strong>Saran:</strong> Anda dapat tetap menggunakan file
-                  asli, atau mencoba preset{" "}
-                  <strong>Maximum Compression</strong>.
+                  Coba profil <strong>Kompresi maksimum</strong> atau gunakan
+                  file asli.
                 </p>
               </div>
             </div>
@@ -580,17 +575,12 @@ export function CompressTool() {
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <div className="space-y-1">
                 <p className="font-semibold">
-                  Target Ukuran {formatBytes(stats.targetSizeBytes)} Melebihi
-                  Batas Fisik Dokumen
+                  Target {formatBytes(stats.targetSizeBytes)} tidak tercapai
                 </p>
                 <p>
-                  Mesin telah menekan gambar hingga batas ekstrem (Quality{" "}
-                  {Math.round(stats.appliedQuality * 100)}%
-                  {stats.appliedDpi ? `, ${stats.appliedDpi} DPI` : ""}) dan
-                  mencapai ukuran minimum{" "}
-                  <strong>{formatBytes(stats.compressedSize)}</strong>. Sisa
-                  ukuran berasal dari teks, font tertanam, dan struktur vektor
-                  yang dipertahankan agar dokumen tidak rusak.
+                  Ukuran minimum yang tercapai adalah{" "}
+                  <strong>{formatBytes(stats.compressedSize)}</strong>. Teks,
+                  font, dan vektor dipertahankan agar PDF tetap utuh.
                 </p>
               </div>
             </div>
@@ -601,16 +591,12 @@ export function CompressTool() {
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
               <div className="space-y-1">
                 <p className="font-semibold">
-                  Peringatan Keterbacaan Visual (Quality{" "}
+                  Keterbacaan mungkin berkurang (kualitas{" "}
                   {Math.round(stats.appliedQuality * 100)}%
                   {stats.appliedDpi ? `, ${stats.appliedDpi} DPI` : ""})
                 </p>
                 <p>
-                  Untuk mencapai ukuran yang diminta, kompresi diturunkan di
-                  bawah standar optimal (<strong>Quality ≥ 45%</strong> dan{" "}
-                  <strong>Resolusi ≥ 110–150 DPI</strong>). Periksa preview
-                  halaman di bawah untuk memastikan tulisan kecil masih terbaca
-                  jelas.
+                  Periksa pratinjau untuk memastikan teks kecil tetap terbaca.
                 </p>
               </div>
             </div>
@@ -660,10 +646,9 @@ export function CompressTool() {
           </div>
 
           <p className="text-xs text-zinc-500">
-            Detail engine: <strong>{stats.imagesOptimized}</strong> dari{" "}
-            <strong>{stats.imagesFound}</strong> objek gambar dioptimalkan
-            (Kualitas akhir: {Math.round(stats.appliedQuality * 100)}%
-            {stats.appliedDpi ? `, Batas ${stats.appliedDpi} DPI` : ""}).
+            Gambar dioptimalkan: <strong>{stats.imagesOptimized}</strong> dari{" "}
+            <strong>{stats.imagesFound}</strong>. Kualitas akhir: {Math.round(stats.appliedQuality * 100)}%
+            {stats.appliedDpi ? ` · ${stats.appliedDpi} DPI` : ""}.
           </p>
 
           {/* Preview Visual Sebelum vs Sesudah */}
@@ -753,7 +738,7 @@ export function CompressTool() {
               className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-800 cursor-pointer"
             >
               <Download className="h-4 w-4" />
-              <span>Download Compressed PDF</span>
+                <span>Unduh PDF terkompresi</span>
             </button>
 
             <button
@@ -762,7 +747,7 @@ export function CompressTool() {
               className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50 cursor-pointer"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span>Change Settings</span>
+              <span>Ubah pengaturan</span>
             </button>
 
             <button
@@ -771,7 +756,7 @@ export function CompressTool() {
               className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-xs font-medium text-zinc-800 hover:bg-zinc-50 cursor-pointer"
             >
               <ArrowRight className="h-3.5 w-3.5" />
-              <span>Compress Again</span>
+              <span>Kompres lagi</span>
             </button>
           </div>
         </section>

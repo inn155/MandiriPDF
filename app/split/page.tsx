@@ -3,18 +3,17 @@ import { SplitTool } from "@/components/tools/SplitTool";
 
 export default function SplitPage() {
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-5xl space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
-          Split PDF
+        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          Pisah PDF
         </h1>
         <p className="mt-1 text-sm text-zinc-600">
-          Pisahkan satu dokumen PDF menjadi beberapa file atau ekstrak halaman
-          tertentu secara lokal di browser.
+          Pisahkan PDF menjadi beberapa file atau pilih halaman tertentu.
         </p>
       </div>
 
-      <OfflineGate toolName="Split PDF">
+      <OfflineGate toolName="Pisah PDF">
         <SplitTool />
       </OfflineGate>
     </div>

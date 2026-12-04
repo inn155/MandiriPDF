@@ -3,18 +3,17 @@ import { MergeTool } from "@/components/tools/MergeTool";
 
 export default function MergePage() {
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-5xl space-y-8">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900">
-          Merge PDF
+        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          Gabung PDF
         </h1>
         <p className="mt-1 text-sm text-zinc-600">
-          Gabungkan beberapa dokumen PDF, atur urutan file, dan pilih halaman
-          tertentu secara lokal di browser.
+          Gabungkan PDF, atur urutan, dan pilih halaman langsung di browser.
         </p>
       </div>
 
-      <OfflineGate toolName="Merge PDF">
+      <OfflineGate toolName="Gabung PDF">
         <MergeTool />
       </OfflineGate>
     </div>

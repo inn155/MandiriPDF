@@ -66,12 +66,12 @@ export function PdfThumbnail({
     <Wrapper
       type={onClick ? "button" : undefined}
       onClick={onClick}
-      className={`group relative flex flex-col items-center rounded-lg border p-2 text-left transition-all ${
+      className={`group relative flex min-w-0 flex-col items-center rounded-xl border bg-card p-2 text-left shadow-sm transition-all duration-200 ${
         onClick ? "cursor-pointer" : ""
       } ${
         selected
           ? "border-zinc-900 bg-zinc-900/5 ring-2 ring-zinc-900/20"
-          : "border-zinc-200 bg-white hover:border-zinc-400"
+          : "border-zinc-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
       }`}
     >
       <div
@@ -87,7 +87,7 @@ export function PdfThumbnail({
           />
         ) : failed ? (
           <span className="px-2 text-center text-[11px] text-zinc-400">
-            Preview gagal
+            Pratinjau gagal
           </span>
         ) : (
           <div className="h-full w-full animate-pulse bg-zinc-100" />

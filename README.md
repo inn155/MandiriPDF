@@ -1,8 +1,8 @@
-# LocalPDF
+# MandiriPDF
 
 **Your Files. Your Device. Your Privacy.**
 
-LocalPDF adalah aplikasi web gratis dan open-source untuk memproses dokumen PDF langsung di browser perangkat pengguna tanpa mengunggah file ke server mana pun.
+MandiriPDF adalah aplikasi open source untuk mengolah PDF di browser tanpa mengunggah file.
 
 ## Fitur Utama
 

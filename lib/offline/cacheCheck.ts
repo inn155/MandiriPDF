@@ -93,7 +93,7 @@ export async function verifyOfflineReadiness(): Promise<OfflineReadinessReport> 
         swActive: Boolean(reg.active),
         workersCachedInStorage: false,
         error:
-          "Pengunduhan aset offline memakan waktu lebih lama dari biasanya atau terputus. Pastikan koneksi internet stabil lalu muat ulang halaman.",
+          "Unduhan terlalu lama atau terputus. Periksa koneksi lalu muat ulang.",
       };
     } catch (err) {
       const detail = err instanceof Error ? ` (${err.message})` : "";
@@ -101,7 +101,7 @@ export async function verifyOfflineReadiness(): Promise<OfflineReadinessReport> 
         ready: false,
         swActive: false,
         workersCachedInStorage: false,
-        error: `Gagal mengaktifkan Service Worker untuk mode offline${detail}. Pastikan tidak membuka situs dalam mode Private/Incognito.`,
+        error: `Mode offline gagal diaktifkan${detail}. Coba tanpa mode privat.`,
       };
     }
   }
@@ -118,7 +118,7 @@ export async function verifyOfflineReadiness(): Promise<OfflineReadinessReport> 
         swActive: false,
         workersCachedInStorage: false,
         error:
-          "Engine pemrosesan PDF lokal tidak ditemukan. Jalankan pnpm run copy-worker dan pnpm run build:worker.",
+          "Engine PDF tidak ditemukan. Jalankan ulang build worker.",
       };
     }
 
@@ -133,7 +133,7 @@ export async function verifyOfflineReadiness(): Promise<OfflineReadinessReport> 
       swActive: false,
       workersCachedInStorage: false,
       error:
-        "Tidak dapat memuat engine PDF lokal. Periksa koneksi atau muat ulang halaman.",
+        "Engine PDF gagal dimuat. Periksa koneksi atau muat ulang.",
     };
   }
 }

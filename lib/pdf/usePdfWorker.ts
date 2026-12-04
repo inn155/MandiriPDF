@@ -97,12 +97,12 @@ export function usePdfWorker() {
           setIsProcessing(false);
           setProgress(null);
           setError({
-            title: "Worker Mengalami Crash",
+            title: "Proses terhenti",
             message:
               err.message ||
-              "Proses dihentikan oleh browser (kemungkinan batas memori tercapai).",
+              "Browser menghentikan proses. PDF mungkin terlalu besar.",
             actionHint:
-              "Muat ulang halaman dan coba dengan dokumen berjumlah halaman lebih sedikit.",
+              "Muat ulang halaman atau coba PDF yang lebih kecil.",
           });
           resolve(null);
         };

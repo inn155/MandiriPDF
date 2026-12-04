@@ -17,7 +17,7 @@ export function FileDropzone({
   multiple = false,
   disabled = false,
   label = "Pilih atau seret file PDF ke sini",
-  helperText = "Seluruh file diproses langsung di browser perangkat Anda.",
+  helperText = "PDF diproses di browser. File tidak diunggah.",
   onFilesValidated,
 }: FileDropzoneProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -57,7 +57,7 @@ export function FileDropzone({
   }
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 space-y-4">
       <div
         role="button"
         tabIndex={disabled ? -1 : 0}
@@ -78,12 +78,12 @@ export function FileDropzone({
           setDragging(false);
           void handleFileList(e.dataTransfer.files);
         }}
-        className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
+        className={`flex min-h-64 flex-col items-center justify-center rounded-xl border-2 border-dashed bg-card px-5 py-10 text-center shadow-sm transition-all duration-200 sm:px-8 ${
           disabled
             ? "cursor-not-allowed border-zinc-200 bg-zinc-100/60 opacity-60"
             : dragging
               ? "cursor-pointer border-zinc-900 bg-zinc-100"
-              : "cursor-pointer border-zinc-300 bg-white hover:border-zinc-500 hover:bg-zinc-50/70"
+              : "cursor-pointer border-zinc-300 hover:border-primary/50 hover:bg-muted/50 hover:shadow-md"
         }`}
       >
         <input
@@ -100,7 +100,7 @@ export function FileDropzone({
           <>
             <Loader2 className="h-8 w-8 animate-spin text-zinc-700" />
             <p className="mt-3 text-sm font-medium text-zinc-900">
-              Memeriksa struktur dan keamanan dokumen PDF...
+              Memeriksa file PDF...
             </p>
           </>
         ) : (

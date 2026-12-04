@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2, XCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface ProcessStatusProps {
   progress: number | null; // 0-100 atau null jika indeterminate
@@ -17,27 +18,28 @@ export function ProcessStatus({
     typeof progress === "number" && !Number.isNaN(progress);
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-xs">
-      <div className="flex items-center justify-between gap-4">
+    <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
           <Loader2 className="h-5 w-5 animate-spin text-zinc-900" />
           <div>
             <p className="text-sm font-semibold text-zinc-900">{statusText}</p>
             <p className="text-xs text-zinc-500">
-              Pemrosesan berlangsung secara lokal di background worker.
+              File diproses di perangkat Anda.
             </p>
           </div>
         </div>
 
         {onCancel && (
-          <button
+          <Button
             type="button"
             onClick={onCancel}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer"
+            variant="outline"
+            size="sm"
           >
             <XCircle className="h-3.5 w-3.5" />
             <span>Batalkan</span>
-          </button>
+          </Button>
         )}
       </div>
 

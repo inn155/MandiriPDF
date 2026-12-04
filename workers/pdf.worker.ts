@@ -79,7 +79,7 @@ async function handleSplitJob(jobId: string, payload: SplitWorkerPayload) {
     type: "PROGRESS",
     jobId,
     progress: 5,
-    statusText: "Membaca struktur dokumen PDF sumber...",
+    statusText: "Membaca PDF...",
   });
 
   const sourceDoc = await PDFDocument.load(payload.buffer, {
@@ -158,7 +158,7 @@ async function handleMergeJob(jobId: string, payload: MergeWorkerPayload) {
     type: "PROGRESS",
     jobId,
     progress: 5,
-    statusText: "Menyiapkan dokumen gabungan baru...",
+    statusText: "Menyiapkan PDF gabungan...",
   });
 
   const mergedDoc = await PDFDocument.create();
@@ -248,7 +248,7 @@ async function handleMergeJob(jobId: string, payload: MergeWorkerPayload) {
     type: "PROGRESS",
     jobId,
     progress: 92,
-    statusText: "Menyusun file PDF akhir...",
+    statusText: "Menyimpan PDF...",
   });
 
   const savedBytes = await mergedDoc.save();
@@ -624,7 +624,7 @@ async function handleCompressJob(
     type: "PROGRESS",
     jobId,
     progress: 5,
-    statusText: "Menganalisis struktur dan objek gambar dalam PDF...",
+    statusText: "Menganalisis gambar...",
   });
 
   let activeSettings: CompressionSettings = { ...payload.settings };
@@ -658,7 +658,7 @@ async function handleCompressJob(
         type: "PROGRESS",
         jobId,
         progress: 42,
-        statusText: "Mengukur batas kompresi minimum dokumen...",
+    statusText: "Mengukur batas kompresi...",
       });
 
       const extremeResult = await runSingleCompressionPass(
@@ -693,7 +693,7 @@ async function handleCompressJob(
             type: "PROGRESS",
             jobId,
             progress: 50 + step * 10,
-            statusText: `Menyesuaikan kualitas ke target ukuran (Iterasi ${iterationsUsed})...`,
+            statusText: `Menyesuaikan ukuran (percobaan ${iterationsUsed})...`,
           });
 
           const attempt = await runSingleCompressionPass(
@@ -721,7 +721,7 @@ async function handleCompressJob(
     type: "PROGRESS",
     jobId,
     progress: 95,
-    statusText: "Menyusun dokumen PDF terkompresi...",
+    statusText: "Menyimpan PDF terkompresi...",
   });
 
   const exactBuffer = toExactArrayBuffer(bestResult.bytes);
@@ -790,13 +790,13 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequestMessage>) => {
     postResponse({
       type: "ERROR",
       jobId,
-      title: `Gagal Memproses ${type} PDF`,
+      title: `Gagal memproses PDF ${type}`,
       message:
         err instanceof Error
           ? err.message
-          : "Terjadi kesalahan saat memproses struktur dokumen PDF.",
+          : "PDF gagal diproses.",
       actionHint:
-        "Pastikan file tidak rusak dan coba kembali dengan ukuran dokumen yang lebih kecil.",
+        "Periksa file atau coba PDF yang lebih kecil.",
     });
   }
 };

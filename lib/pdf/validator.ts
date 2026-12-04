@@ -37,8 +37,8 @@ export async function validatePdfFile(
       ok: false,
       error: {
         code: "FILE_TOO_LARGE",
-        title: "Ukuran File Melebihi Batas Aman Browser",
-        message: `File "${file.name}" berukuran ${formatBytes(file.size)}, melebihi batas maksimal ${formatBytes(HARD_SIZE_LIMIT_BYTES)}.`,
+        title: "File terlalu besar",
+        message: `Ukuran ${file.name} melebihi batas ${formatBytes(HARD_SIZE_LIMIT_BYTES)}.`,
         actionHint:
           "Gunakan file dengan ukuran lebih kecil agar tab browser tidak kehabisan memori.",
       },
@@ -54,10 +54,10 @@ export async function validatePdfFile(
         ok: false,
         error: {
           code: "CORRUPTED_HEADER",
-          title: "Bukan Dokumen PDF yang Valid",
-          message: `File "${file.name}" tidak memiliki struktur header PDF yang sah meskipun berekstensi .pdf.`,
+          title: "PDF tidak valid",
+          message: `File ${file.name} bukan dokumen PDF yang valid.`,
           actionHint:
-            "Pastikan file benar-benar dokumen PDF dan bukan file gambar atau dokumen lain yang diubah namanya.",
+            "Pilih dokumen PDF yang valid.",
         },
       };
     }
@@ -67,8 +67,8 @@ export async function validatePdfFile(
       error: {
         code: "PARSE_FAILED",
         title: "Gagal Membaca File",
-        message: `Browser tidak dapat membaca "${file.name}".`,
-        actionHint: "Periksa izin akses file atau salin file ke penyimpanan lokal terlebih dahulu.",
+          message: `File ${file.name} tidak dapat dibaca.`,
+          actionHint: "Periksa izin file, lalu coba lagi.",
       },
     };
   }
@@ -87,16 +87,16 @@ export async function validatePdfFile(
         ok: false,
         error: {
           code: "EMPTY_PDF",
-          title: "PDF Tidak Memiliki Halaman",
-          message: `Dokumen "${file.name}" terbaca memiliki 0 halaman.`,
-          actionHint: "Pilih dokumen PDF lain yang memiliki minimal 1 halaman.",
+          title: "PDF kosong",
+          message: `File ${file.name} tidak memiliki halaman.`,
+          actionHint: "Pilih PDF lain.",
         },
       };
     }
 
     const warning =
       file.size > SOFT_SIZE_LIMIT_BYTES
-        ? `Ukuran file cukup besar (${formatBytes(file.size)}). Pemrosesan mungkin memakan waktu lebih lama terutama di perangkat mobile.`
+        ? `File cukup besar (${formatBytes(file.size)}). Prosesnya mungkin lebih lama.`
         : undefined;
 
     return {
@@ -117,10 +117,10 @@ export async function validatePdfFile(
         ok: false,
         error: {
           code: "ENCRYPTED_PDF",
-          title: "Dokumen PDF Terenkripsi / Terkunci Password",
-          message: `File "${file.name}" dilindungi kata sandi atau pembatasan enkripsi.`,
+          title: "PDF terkunci",
+          message: `File ${file.name} dilindungi kata sandi.`,
           actionHint:
-            "Buka kunci (hapus password) dokumen PDF tersebut terlebih dahulu sebelum memprosesnya di LocalPDF.",
+            "Hapus kata sandi PDF, lalu coba lagi di MandiriPDF.",
         },
       };
     }
@@ -129,10 +129,10 @@ export async function validatePdfFile(
       ok: false,
       error: {
         code: "PARSE_FAILED",
-        title: "Struktur PDF Rusak atau Tidak Didukung",
-        message: `Gagal memuat struktur internal "${file.name}". File kemungkinan terpotong atau korup.`,
+        title: "PDF tidak dapat dibaca",
+        message: `File ${file.name} mungkin rusak atau tidak didukung.`,
         actionHint:
-          "Coba buka file di PDF viewer lalu simpan ulang (Print to PDF) sebelum memprosesnya kembali.",
+          "Buka PDF lalu simpan ulang sebelum mencoba lagi.",
       },
     };
   }

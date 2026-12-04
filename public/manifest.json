@@ -1,11 +1,11 @@
 {
-  "name": "LocalPDF — Your Files. Your Device. Your Privacy.",
-  "short_name": "LocalPDF",
-  "description": "Aplikasi web gratis dan open-source untuk mengompres, menggabungkan, dan memisahkan PDF langsung di browser secara offline.",
+  "name": "MandiriPDF — Alat PDF Pribadi",
+  "short_name": "MandiriPDF",
+  "description": "Kompres, gabung, dan pisah PDF langsung di perangkat.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fafafa",
-  "theme_color": "#18181b",
+  "background_color": "#fbf8f2",
+  "theme_color": "#81583f",
   "icons": [
     {
       "src": "/icon.svg",

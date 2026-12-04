@@ -130,7 +130,7 @@ export function parseGroupedRanges(
       if (start < 1 || end > totalPages || start > end) {
         return {
           groups: [],
-          error: `Rentang "${token}" tidak valid (dokumen memiliki ${totalPages} halaman).`,
+          error: `Rentang ${token} tidak valid. PDF memiliki ${totalPages} halaman.`,
         };
       }
       const group: number[] = [];
@@ -139,7 +139,7 @@ export function parseGroupedRanges(
     } else {
       return {
         groups: [],
-        error: `Format "${token}" tidak valid. Gunakan angka atau rentang dengan tanda hubung (contoh: 1-4).`,
+        error: `Format ${token} tidak valid. Gunakan angka atau rentang, misalnya 1-4.`,
       };
     }
   }
@@ -185,13 +185,13 @@ export function computeSplitPlans(options: ComputeSplitOptions): {
     if (!step || step < 1) {
       return {
         plans: [],
-        error: "Jumlah halaman per bagian minimal harus 1.",
+        error: "Masukkan minimal 1 halaman per file.",
       };
     }
     if (step >= totalPages) {
       return {
         plans: [],
-        error: `Nilai ${step} sama atau lebih besar dari total halaman (${totalPages}). Pilih angka lebih kecil.`,
+        error: `Masukkan angka di bawah jumlah halaman (${totalPages}).`,
       };
     }
     for (let start = 1; start <= totalPages; start += step) {
@@ -205,7 +205,7 @@ export function computeSplitPlans(options: ComputeSplitOptions): {
     if (selectedPages.length === 0) {
       return {
         plans: [],
-        error: "Pilih minimal satu halaman yang ingin diekstrak.",
+        error: "Pilih minimal satu halaman.",
       };
     }
     const sorted = Array.from(new Set(selectedPages)).sort((a, b) => a - b);
@@ -215,7 +215,7 @@ export function computeSplitPlans(options: ComputeSplitOptions): {
       return {
         plans: [],
         error:
-          "Dokumen hanya memiliki 1 halaman sehingga tidak dapat dibagi dua.",
+          "PDF satu halaman tidak bisa dibagi dua.",
       };
     }
     const mid = Math.ceil(totalPages / 2);
